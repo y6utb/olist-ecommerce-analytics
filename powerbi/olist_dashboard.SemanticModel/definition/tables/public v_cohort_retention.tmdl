@@ -1,0 +1,66 @@
+table 'public v_cohort_retention'
+	lineageTag: 0cb4e4e4-e7d4-42a2-99de-a1edd2a72f83
+
+	column cohort_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8904d206-6f8a-4012-a2d7-c5e4ae8f2beb
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		variation Изменение
+			isDefault
+			relationship: 59a1644f-a738-4ad7-bca7-7027f8553598
+			defaultHierarchy: LocalDateTable_c6604136-12ea-4577-ac6f-60b2e8a7ab36.'Иерархия дат'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_number
+		dataType: double
+		lineageTag: b3e0f5a7-0d5c-4cf8-9aef-e194f5d0f043
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cohort_customers
+		dataType: int64
+		formatString: 0
+		lineageTag: a66f0ff4-cb11-4959-8750-d92a6bf52d59
+		summarizeBy: sum
+		sourceColumn: cohort_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_customers
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ae632d6-f6b5-401f-bb8f-b35b3681ce74
+		summarizeBy: sum
+		sourceColumn: active_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column retention_pct
+		dataType: double
+		lineageTag: 86d213cc-91d9-4476-ab50-5c2db953f0cb
+		summarizeBy: sum
+		sourceColumn: retention_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public v_cohort_retention' = m
+		mode: import
+		source =
+				let
+				    Источник = PostgreSQL.Database("localhost", "olist"),
+				    public_v_cohort_retention = Источник{[Schema="public",Item="v_cohort_retention"]}[Data]
+				in
+				    public_v_cohort_retention
+

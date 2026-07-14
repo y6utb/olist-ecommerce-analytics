@@ -1,0 +1,23 @@
+table Календарь
+	lineageTag: d50d6466-2705-4f23-9557-1bc9b3954747
+
+	column Date
+		formatString: General Date
+		lineageTag: d3af3418-d872-4b18-8460-a9a737f87bac
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Изменение
+			isDefault
+			relationship: 1e3278c4-dd4f-4724-af07-13b0a0b18df0
+			defaultHierarchy: LocalDateTable_5049e237-2f0f-411d-b129-ba83b5838b5a.'Иерархия дат'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Календарь = calculated
+		mode: import
+		source = CALENDAR(DATE(2016,9,1), DATE(2018,10,31))
+
+	annotation PBI_Id = 865bc89c09674cee8c47480a2b917d97
+

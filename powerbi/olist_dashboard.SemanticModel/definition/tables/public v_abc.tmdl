@@ -1,0 +1,76 @@
+table 'public v_abc'
+	lineageTag: 178425e6-8fd4-4925-98d2-f257f1232daf
+
+	column category
+		dataType: string
+		lineageTag: fac9379a-8c7c-42a8-ac9f-e2f701f0bfb4
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue
+		dataType: double
+		lineageTag: 9afbf72b-db09-416f-b1ae-1cd29d442add
+		summarizeBy: none
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column products
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b04bb14-d25d-433b-8b95-b75953ec68b3
+		summarizeBy: none
+		sourceColumn: products
+
+		annotation SummarizationSetBy = Automatic
+
+	column items_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 8658ed32-38b5-40df-8fc8-7aa0e60de057
+		summarizeBy: none
+		sourceColumn: items_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue_share_pct
+		dataType: double
+		lineageTag: c33e794f-4d4f-4646-a50d-3993ee74456a
+		summarizeBy: none
+		sourceColumn: revenue_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cumulative_pct
+		dataType: double
+		lineageTag: 81ee3e9e-fb09-43ec-8d83-8212efa673d5
+		summarizeBy: none
+		sourceColumn: cumulative_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column abc_group
+		dataType: string
+		lineageTag: 32e6fb99-b0d3-46f9-9434-2f006555597d
+		summarizeBy: none
+		sourceColumn: abc_group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public v_abc' = m
+		mode: import
+		source =
+				let
+				    Источник = PostgreSQL.Database("localhost", "olist"),
+				    public_v_abc = Источник{[Schema="public",Item="v_abc"]}[Data]
+				in
+				    public_v_abc
+

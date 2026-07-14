@@ -1,0 +1,77 @@
+table 'public v_ltv'
+	lineageTag: e94dfac6-0247-413d-938e-a7f128ff260f
+
+	column cohort_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5b15b632-b359-45bb-b261-1d258574a27e
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		variation Изменение
+			isDefault
+			relationship: 189a9766-a187-4fcf-85f8-e857d73c037b
+			defaultHierarchy: LocalDateTable_31c8e63e-487a-4fbe-986f-bbeb96f9dd10.'Иерархия дат'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_number
+		dataType: double
+		lineageTag: ae8be303-f17c-4e0d-b9af-659da996a258
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cohort_customers
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d41ed14-5e48-432d-8ce2-b8377f72c0cb
+		summarizeBy: sum
+		sourceColumn: cohort_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue
+		dataType: double
+		lineageTag: f7f4399a-4c56-4c4f-b7b0-4d33f3294929
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cumulative_revenue
+		dataType: double
+		lineageTag: a2a314a5-db38-4293-a269-da9624d434a1
+		summarizeBy: sum
+		sourceColumn: cumulative_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ltv
+		dataType: double
+		lineageTag: b613b01d-040a-45ed-bf55-337196e97ce9
+		summarizeBy: sum
+		sourceColumn: ltv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public v_ltv' = m
+		mode: import
+		source =
+				let
+				    Источник = PostgreSQL.Database("localhost", "olist"),
+				    public_v_ltv = Источник{[Schema="public",Item="v_ltv"]}[Data]
+				in
+				    public_v_ltv
+

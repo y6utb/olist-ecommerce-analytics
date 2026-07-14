@@ -1,0 +1,85 @@
+table 'public v_rfm'
+	lineageTag: 0daaed41-ddc8-4d74-b51c-f51da9339226
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: afa2586f-113a-4600-98b2-87a054a4fcf0
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column recency_days
+		dataType: int64
+		formatString: 0
+		lineageTag: bc4fc415-b2b4-4c54-ad1f-f19269e8275d
+		summarizeBy: none
+		sourceColumn: recency_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column frequency
+		dataType: int64
+		formatString: 0
+		lineageTag: c4ad29f3-c2ee-46a6-ac13-ff67b343a72e
+		summarizeBy: none
+		sourceColumn: frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column monetary
+		dataType: double
+		lineageTag: a7e8ae96-b61f-432c-b86d-b91c7761a57d
+		summarizeBy: none
+		sourceColumn: monetary
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column r_score
+		dataType: int64
+		formatString: 0
+		lineageTag: b53b3312-1a63-4456-b361-2b08c2e9aa6b
+		summarizeBy: none
+		sourceColumn: r_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column m_score
+		dataType: int64
+		formatString: 0
+		lineageTag: e039f17d-bdb3-4a1d-8a6e-bff76a406a49
+		summarizeBy: none
+		sourceColumn: m_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_repeat_customer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1e0e708b-5c76-4f86-ac19-88089c53ce45
+		summarizeBy: none
+		sourceColumn: is_repeat_customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: e704bd82-2ae8-49e1-98c9-11daec5e6b30
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public v_rfm' = m
+		mode: import
+		source =
+				let
+				    Источник = PostgreSQL.Database("localhost", "olist"),
+				    public_v_rfm = Источник{[Schema="public",Item="v_rfm"]}[Data]
+				in
+				    public_v_rfm
+
+	annotation PBI_ResultType = Table
+

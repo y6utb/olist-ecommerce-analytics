@@ -1,0 +1,112 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 572,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 50,
+            "y": 174.11884566689707
+          },
+          "nodeIndex": "public v_abc",
+          "nodeLineageTag": "178425e6-8fd4-4925-98d2-f257f1232daf",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136.6221629171366,
+            "y": 136.05942283344854
+          },
+          "nodeIndex": "public v_cohort_retention",
+          "nodeLineageTag": "0cb4e4e4-e7d4-42a2-99de-a1edd2a72f83",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.20225510460892,
+            "y": 97.886687578603585
+          },
+          "nodeIndex": "public v_items_fact",
+          "nodeLineageTag": "3f0d7567-ebbb-46db-be9e-d9235c982ef0",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420.6221629171366,
+            "y": 124.05942283344854
+          },
+          "nodeIndex": "public v_ltv",
+          "nodeLineageTag": "e94dfac6-0247-413d-938e-a7f128ff260f",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.41040181545577,
+            "y": -5.6213022308750737
+          },
+          "nodeIndex": "public v_orders_fact",
+          "nodeLineageTag": "1f7d53e0-8642-4755-9269-ddef713fad99",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 902.62216291713662,
+            "y": -50
+          },
+          "nodeIndex": "public v_rfm",
+          "nodeLineageTag": "0daaed41-ddc8-4d74-b51c-f51da9339226",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1654.6221629171366,
+            "y": 136.05942283344854
+          },
+          "nodeIndex": "Календарь",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Все таблицы",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Все таблицы",
+  "defaultDiagram": "Все таблицы"
+}

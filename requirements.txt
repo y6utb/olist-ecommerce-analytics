@@ -1,0 +1,4 @@
+pandas>=3.0
+plotly>=6.0
+ipykernel>=7.0
+nbconvert>=7.0

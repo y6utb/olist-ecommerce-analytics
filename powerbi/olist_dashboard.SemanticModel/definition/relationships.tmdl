@@ -1,0 +1,41 @@
+relationship 59a1644f-a738-4ad7-bca7-7027f8553598
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public v_cohort_retention'.cohort_month
+	toColumn: LocalDateTable_c6604136-12ea-4577-ac6f-60b2e8a7ab36.Date
+
+relationship 7f760a5c-cd08-45c3-8172-c931b0ff451c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public v_items_fact'.order_month
+	toColumn: LocalDateTable_c7cd8897-2d46-4048-bced-7e3f50804e91.Date
+
+relationship 189a9766-a187-4fcf-85f8-e857d73c037b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public v_ltv'.cohort_month
+	toColumn: LocalDateTable_31c8e63e-487a-4fbe-986f-bbeb96f9dd10.Date
+
+relationship bc7d5165-6b02-4adf-83b2-d9be17ffd62f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public v_orders_fact'.order_month
+	toColumn: LocalDateTable_f772eaa0-9a9e-4eab-908d-665af99bbb24.Date
+
+relationship AutoDetected_d6c15de9-da18-456c-b1f9-4a56472913cc
+	fromColumn: 'public v_items_fact'.category
+	toColumn: 'public v_abc'.category
+
+relationship AutoDetected_90bc73df-90d1-4eaa-811b-159780141534
+	fromColumn: 'public v_items_fact'.order_id
+	toColumn: 'public v_orders_fact'.order_id
+
+relationship AutoDetected_ee6b088a-bb5c-4784-b21c-99a75511513a
+	fromColumn: 'public v_orders_fact'.customer_unique_id
+	toColumn: 'public v_rfm'.customer_unique_id
+
+relationship 1e3278c4-dd4f-4724-af07-13b0a0b18df0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Календарь.Date
+	toColumn: LocalDateTable_5049e237-2f0f-411d-b129-ba83b5838b5a.Date
+
+relationship b49c42f5-e8f2-0596-72ee-2bc0f3e6e3da
+	fromColumn: 'public v_orders_fact'.order_date
+	toColumn: Календарь.Date
+

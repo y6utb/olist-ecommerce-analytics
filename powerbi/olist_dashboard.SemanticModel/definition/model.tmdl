@@ -1,0 +1,30 @@
+model Model
+	culture: ru-RU
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: ru-UA
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["public v_abc","public v_cohort_retention","public v_items_fact","public v_ltv","public v_orders_fact","public v_rfm"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'public v_abc'
+ref table 'public v_cohort_retention'
+ref table DateTableTemplate_2dc81746-a517-4186-bdcc-a9ec80c302f2
+ref table LocalDateTable_c6604136-12ea-4577-ac6f-60b2e8a7ab36
+ref table 'public v_items_fact'
+ref table LocalDateTable_c7cd8897-2d46-4048-bced-7e3f50804e91
+ref table 'public v_ltv'
+ref table LocalDateTable_31c8e63e-487a-4fbe-986f-bbeb96f9dd10
+ref table 'public v_orders_fact'
+ref table LocalDateTable_f772eaa0-9a9e-4eab-908d-665af99bbb24
+ref table 'public v_rfm'
+ref table Календарь
+ref table LocalDateTable_5049e237-2f0f-411d-b129-ba83b5838b5a
+
+ref cultureInfo ru-RU
+

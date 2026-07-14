@@ -1,0 +1,139 @@
+table 'public v_orders_fact'
+	lineageTag: 1f7d53e0-8642-4755-9269-ddef713fad99
+
+	measure Выручка = SUM('public v_orders_fact'[revenue])
+		lineageTag: e94c423e-46f4-422e-b9ad-7ef5dad74e91
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Заказы = DISTINCTCOUNT('public v_orders_fact'[order_id])
+		formatString: 0
+		lineageTag: 9d36e51a-e84e-4806-9343-2f70a0c3cb9f
+
+	measure Клиенты = DISTINCTCOUNT('public v_orders_fact'[customer_unique_id])
+		formatString: 0
+		lineageTag: 9ac1a686-1369-4d67-b30f-260331cff1fb
+
+	measure 'Средний чек' = DIVIDE([Выручка], [Заказы])
+		lineageTag: ad994fd0-b7d2-44f0-927a-3773e3b44348
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Повторные покупки %' = DIVIDE(CALCULATE(DISTINCTCOUNT('public v_rfm'[customer_unique_id]), 'public v_rfm'[is_repeat_customer] = TRUE()), DISTINCTCOUNT('public v_rfm'[customer_unique_id]))
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: c21b2bdc-d8c5-47d3-9423-0884addfa516
+
+	measure 'Опоздания %' = AVERAGE('public v_orders_fact'[is_late])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 33370974-7112-4d41-bf64-98cecab84835
+
+	measure 'Средняя оценка' = AVERAGE('public v_orders_fact'[review_score])
+		lineageTag: 97357fe9-a973-4c7d-8b90-3a7bbbf8d2c9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_id
+		dataType: string
+		lineageTag: 56fd1010-90fb-4d22-bc57-4253d3355e44
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: 14bfc6bf-55d9-4e23-bfcf-5f5e1f669c02
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: d1bf3dad-0e7a-43e6-8f58-ba62e78cade3
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 507f37f8-ed09-48e1-b24a-daef52ff28f7
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d4b6ed0f-f27f-4d86-bbc4-1819c29fac1c
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7077f9ab-162b-404d-bfe0-ac6b1c70432e
+		summarizeBy: none
+		sourceColumn: order_month
+
+		variation Изменение
+			isDefault
+			relationship: bc7d5165-6b02-4adf-83b2-d9be17ffd62f
+			defaultHierarchy: LocalDateTable_f772eaa0-9a9e-4eab-908d-665af99bbb24.'Иерархия дат'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column revenue
+		dataType: double
+		lineageTag: 2a465982-5051-45fc-b0e5-20352c7aa3a3
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: b7e41656-174c-48dd-8a4c-4ed8e149fc85
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_days
+		dataType: int64
+		formatString: 0
+		lineageTag: d5fff794-6d02-4beb-beb7-8ba8239b585a
+		summarizeBy: sum
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late
+		dataType: int64
+		formatString: 0
+		lineageTag: 3601a515-e137-4191-ab58-78d325edc8f6
+		summarizeBy: sum
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public v_orders_fact' = m
+		mode: import
+		source =
+				let
+				    Источник = PostgreSQL.Database("localhost", "olist"),
+				    public_v_orders_fact = Источник{[Schema="public",Item="v_orders_fact"]}[Data]
+				in
+				    public_v_orders_fact
+

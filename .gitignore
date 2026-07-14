@@ -1,0 +1,11 @@
+# окружение
+venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# рабочие заметки (не для публикации)
+HANDOFF.md
+
+# кэши Power BI Desktop
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

@@ -1,0 +1,81 @@
+table 'public v_items_fact'
+	lineageTag: 3f0d7567-ebbb-46db-be9e-d9235c982ef0
+
+	column order_id
+		dataType: string
+		lineageTag: a1a25998-c417-453c-b859-c4918c4d8557
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ed1031f-144d-481b-82f2-9094158668a4
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 658779b3-ec1b-4971-a955-0681c9cf99f5
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 4a3d6e24-945a-4ed8-bdf1-2ba922871b8c
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		lineageTag: 37bd40e1-c3a0-4540-b10f-88b739fc897a
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: 713f2c28-5b6b-4371-9a3d-642cfa6f2337
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ca77273a-1cdc-41fd-82fe-e0fa85944b20
+		summarizeBy: none
+		sourceColumn: order_month
+
+		variation Изменение
+			isDefault
+			relationship: 7f760a5c-cd08-45c3-8172-c931b0ff451c
+			defaultHierarchy: LocalDateTable_c7cd8897-2d46-4048-bced-7e3f50804e91.'Иерархия дат'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'public v_items_fact' = m
+		mode: import
+		source =
+				let
+				    Источник = PostgreSQL.Database("localhost", "olist"),
+				    public_v_items_fact = Источник{[Schema="public",Item="v_items_fact"]}[Data]
+				in
+				    public_v_items_fact
+
